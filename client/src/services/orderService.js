@@ -40,5 +40,16 @@ export const orderService = {
     console.log('Tracking order with number:', orderNumber);
     const response = await api.get(`/orders/tracking/${orderNumber}`);
     return response.data;
-  }
+  }, 
+
+  async getOrderAnalytics(){
+    const response = await api.get('/orders/analytics');
+    return response.data;
+  },
+   
+ async getAllOrders(params = {}) {
+    console.log('Fetching all orders with params:', params);
+    const response = await api.get('admin/orders', { params });
+    return response.data;
+ }
 };
