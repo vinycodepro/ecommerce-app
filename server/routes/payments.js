@@ -12,7 +12,6 @@ import admin from '../middleware/admin.js';
 const router = express.Router();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-
 router.post('/create-payment-intent', auth, [
   body('orderId')
     .isMongoId()
